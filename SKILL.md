@@ -4,15 +4,16 @@ description: >-
   Hierarchical 3-tier multi-agent orchestrator skill (v3.0) with Shared Collective
   Memory, upfront task-to-agent pre-assignment, persistent quota-cooldown failover,
   token-conservation reporting, full ui-forge + threejs-* UI/3D enforcement, and a
-  bundled software-engineering knowledge base. Coordinates 14 coding CLIs across
+  bundled software-engineering knowledge base. Coordinates 15 coding CLIs across
   Tier 0 (codex, agy + ui-forge, cursor/grok), Tier 1 (gemini, qwen on Nemotron 3
-  Ultra 550B, kimi on Kimi 3.1 Pro for 3D/WebGL, copilot, kiro, vibe), and Tier 2
-  distributed workers (opencode, kilo, cline on Muse Ember, goose, aider).
+  Ultra 550B, kimi on Kimi 3.1 Pro for 3D/WebGL, hermes on NVIDIA poolside/laguna-xs-2.1,
+  copilot, kiro, vibe), and Tier 2 distributed workers (opencode, kilo, cline on
+  Muse Ember, goose, aider).
 ---
 
 # One-Brain v3.0 — Collective Memory & 3-Tier Hierarchical Multi-Agent Orchestrator
 
-Coordinate **14 coding CLIs** across **3 tiers** from **one brain**, regardless of which CLI you start in. Every agent shares a live **Collective Memory** (`memory.json`, `memory.md`, `.one-brain/collective-memory.md`) so every worker knows the full mission, the upfront team roster, its exact role (`<<< YOU`), active `ui-forge` design specs, and compact findings from upstream teammates. Before any worker runs, **Phase 0 Upfront Pre-Assignment** (`dispatch.py plan`) decides which agent and tier owns each task based on the task itself, preserves flagship Tier-0 tokens by routing research to Tier 1 and fanning out basic work across Tier 2 workers in isolated git worktrees, and persists quota/auth cooldowns (`quota-cooldown.json`) for automatic runtime failover.
+Coordinate **15 coding CLIs** across **3 tiers** from **one brain**, regardless of which CLI you start in. Every agent shares a live **Collective Memory** (`memory.json`, `memory.md`, `.one-brain/collective-memory.md`) so every worker knows the full mission, the upfront team roster, its exact role (`<<< YOU`), active `ui-forge` design specs, and compact findings from upstream teammates. Before any worker runs, **Phase 0 Upfront Pre-Assignment** (`dispatch.py plan`) decides which agent and tier owns each task based on the task itself, preserves flagship Tier-0 tokens by routing research to Tier 1 and fanning out basic work across Tier 2 workers in isolated git worktrees, and persists quota/auth cooldowns (`quota-cooldown.json`) for automatic runtime failover.
 
 ## Anti-Recursion Guard (Read First)
 
@@ -43,6 +44,7 @@ Check the environment before doing anything:
 | `gemini` | `gemini` *(@google/gemini-cli)* | Gemini Free / Code Assist | Deep thinking, codebase research, RFCs, architectural tradeoffs, planning. |
 | `qwen` | `qwen` *(@qwen-code/qwen-code)* | **NVIDIA Nemotron 3 Ultra 550B** | Frontier-scale deep reasoning, codebase mapping, complex algorithms & architecture overflow. |
 | `kimi` | `kimi` *(Kimi Code CLI v2.9)* | **Kimi 3.1 Pro** *(+ `ui-forge` + `threejs-*`)* | **3D modeling, Three.js / R3F, custom GLSL shaders, Igloo/Lusion WebGL worlds**, and `agy`'s #1 UI fallback. |
+| `hermes` | `hermes` *(Hermes Agent)* | **NVIDIA `poolside/laguna-xs-2.1`** | Deep reasoning, autonomous tool-calling coding, specs, refactors & NVIDIA NIM failover. |
 | `copilot` | `copilot` *(@github/copilot)* | GitHub Copilot Free (OAuth) | Research, spec planning, workflow/PR strategy, design review. |
 | `kiro` | `kiro-cli` *(AWS Kiro Free)* | 50 credits/mo (Sonnet / open-weight) | Spec-driven architecture, deep requirements, RFC specs. |
 | `vibe` | `vibe` *(Mistral Vibe)* | Mistral free tier / BYOK | Research, hypothesis analysis, brainstorming, benchmark analysis. |
@@ -63,7 +65,7 @@ For full routing precedence, token-saving patterns, and fallback chains, see [re
 ## Orchestration Workflow
 
 ### Step 1 — Preflight Health & Cooldown Check
-Run `doctor` to inspect all 14 CLIs, active `[COOL]` quota cooldowns, git repo state, `ollama`, and `ui-forge`:
+Run `doctor` to inspect all 15 CLIs, active `[COOL]` quota cooldowns, git repo state, `ollama`, and `ui-forge`:
 ```bash
 python3 <skill_dir>/scripts/dispatch.py --cwd <workspace> doctor
 ```

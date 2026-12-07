@@ -23,7 +23,7 @@ ACTION="install"
 DRY_RUN=0
 FORCE=0
 QUIET=0
-SELECTED_CLIS="agy,opencode,codex,cursor,gemini,qwen,kimi"
+SELECTED_CLIS="agy,opencode,codex,cursor,gemini,qwen,kimi,hermes"
 
 usage() {
   cat <<EOF
@@ -35,8 +35,8 @@ Register or unregister the '$SKILL_NAME' skill via symlinks across all 4 CLIs
 Options:
   --global               Install into user-global skill directories (default)
   --project <dir>        Install into project-local skill dirs inside <dir>
-  --cli <list>           Comma-separated subset: agy,opencode,codex,cursor,gemini,qwen,kimi
-                         (default: agy,opencode,codex,cursor,gemini,qwen,kimi)
+  --cli <list>           Comma-separated subset: agy,opencode,codex,cursor,gemini,qwen,kimi,hermes
+                         (default: agy,opencode,codex,cursor,gemini,qwen,kimi,hermes)
   --status               Show current symlink registration status
   --uninstall            Remove symlinks pointing to this skill
   --force                Replace existing symlinks pointing elsewhere
@@ -139,6 +139,9 @@ if [[ "$MODE" == "global" ]]; then
   fi
   if has_cli "kimi"; then
     TARGETS+=("kimi (~/.kimi-code/skills)|$HOME/.kimi-code/skills/$SKILL_NAME")
+  fi
+  if has_cli "hermes"; then
+    TARGETS+=("hermes (~/.hermes/skills)|$HOME/.hermes/skills/$SKILL_NAME")
   fi
 else
   if [[ ! -d "$PROJECT_DIR" ]]; then

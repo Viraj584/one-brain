@@ -16,7 +16,7 @@
     "1": {
       "name": "Tier 1 — Free Cloud Deep Thinking, Research & 3D/WebGL",
       "purpose": "Deep thinking, codebase research, 3D/WebGL/GLSL creative engineering (Kimi 3.1 Pro + ui-forge + threejs-*), RFCs, planning, and automatic quota-overflow backup for Tier 0.",
-      "pool": ["gemini", "qwen", "kimi", "copilot", "kiro", "vibe"]
+      "pool": ["gemini", "qwen", "kimi", "hermes", "copilot", "kiro", "vibe"]
     },
     "2": {
       "name": "Tier 2 — Fast Open-Source / Local Distributed Workers",
@@ -99,7 +99,7 @@
       "model": "",
       "auth_hint": "codex login",
       "fallback_bins": [],
-      "fallback_agents": ["gemini", "copilot", "kiro", "vibe", "qwen", "agy", "cursor", "opencode"],
+      "fallback_agents": ["gemini", "hermes", "copilot", "kiro", "vibe", "qwen", "agy", "cursor", "opencode"],
       "best_for": [
         "architecture",
         "system_design",
@@ -123,8 +123,6 @@
       ],
       "write_args": [
         "exec",
-        "-s",
-        "workspace-write",
         "--approve-for-me",
         "--skip-git-repo-check",
         "--ephemeral",
@@ -150,7 +148,7 @@
       "fallback_model": "grok-4.7",
       "auth_hint": "grok login (or cursor-agent login)",
       "fallback_bins": ["cursor-agent", "agent"],
-      "fallback_agents": ["gemini", "copilot", "kiro", "qwen", "vibe", "agy", "codex", "opencode"],
+      "fallback_agents": ["gemini", "hermes", "copilot", "kiro", "qwen", "vibe", "agy", "codex", "opencode"],
       "best_for": [
         "review",
         "audit",
@@ -194,7 +192,7 @@
       "model": "",
       "auth_hint": "agy auth login",
       "fallback_bins": [],
-      "fallback_agents": ["kimi", "gemini", "qwen", "copilot", "kiro", "vibe", "opencode", "codex", "cursor"],
+      "fallback_agents": ["kimi", "gemini", "hermes", "qwen", "copilot", "kiro", "vibe", "opencode", "codex", "cursor"],
       "best_for": [
         "frontend",
         "ui",
@@ -242,7 +240,7 @@
       "model": "",
       "auth_hint": "kimi login (or export MOONSHOT_API_KEY=... + kimi provider)",
       "fallback_bins": [],
-      "fallback_agents": ["agy", "gemini", "qwen", "copilot", "kiro", "vibe", "opencode"],
+      "fallback_agents": ["agy", "gemini", "hermes", "qwen", "copilot", "kiro", "vibe", "opencode"],
       "best_for": [
         "3d_web",
         "webgl",
@@ -253,14 +251,12 @@
       ],
       "prompt_delivery": "arg",
       "read_args": [
-        "--plan",
         "--output-format",
         "stream-json",
         "-p",
         "{prompt}"
       ],
       "write_args": [
-        "--auto",
         "--output-format",
         "stream-json",
         "-p",
@@ -271,6 +267,56 @@
       "supports_attachments": false,
       "enforce_ui_forge_for_kinds": ["frontend", "ui", "ux", "design", "3d_web", "webgl", "shaders", "threejs", "procedural_3d", "creative_ui"],
       "enforce_threejs_for_kinds": ["3d_web", "webgl", "shaders", "threejs", "procedural_3d"]
+    },
+    "hermes": {
+      "tier": 1,
+      "display_name": "Hermes Agent (NVIDIA poolside/laguna-xs-2.1)",
+      "role": "Tier-1 NVIDIA NIM Deep Reasoning, Coding & Autonomous Tool Agent",
+      "model_label": "NVIDIA poolside/laguna-xs-2.1",
+      "bin": "hermes",
+      "bin_env": "ONE_BRAIN_HERMES_BIN",
+      "model_env": "ONE_BRAIN_HERMES_MODEL",
+      "model": "",
+      "auth_hint": "Set NVIDIA_API_KEY in ~/.config/nvidia/agent.env (chmod 600) + model.provider: nvidia in ~/.hermes/config.yaml",
+      "env_files": [
+        "~/.config/nvidia/agent.env"
+      ],
+      "fallback_bins": [],
+      "fallback_agents": ["gemini", "copilot", "kiro", "vibe", "qwen", "kimi", "agy", "codex", "opencode"],
+      "best_for": [
+        "research",
+        "deep_think",
+        "planning",
+        "analysis",
+        "spec",
+        "explore",
+        "implement",
+        "feature",
+        "refactor_simple"
+      ],
+      "prompt_delivery": "arg",
+      "read_args": [
+        "chat",
+        "-Q",
+        "--no-restore-cwd",
+        "--format",
+        "text",
+        "-q",
+        "{prompt}"
+      ],
+      "write_args": [
+        "chat",
+        "-Q",
+        "--no-restore-cwd",
+        "--yolo",
+        "--format",
+        "text",
+        "-q",
+        "{prompt}"
+      ],
+      "model_flag": "-m",
+      "output_format": "text",
+      "supports_attachments": false
     },
     "gemini": {
       "tier": 1,
@@ -778,6 +824,14 @@
       "survey",
       "technical spec",
       "strategy"
+    ],
+    "hermes": [
+      "hermes",
+      "laguna",
+      "poolside",
+      "nvidia nim",
+      "autonomous workflow",
+      "multi-step agent"
     ],
     "copilot": [
       "github pr",

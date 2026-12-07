@@ -82,7 +82,7 @@ def main() -> int:
         assert int(cfg.get("max_runtime_failovers", 0)) >= 5, "max_runtime_failovers should be >= 5"
         assert int(cfg.get("quota_cooldown_seconds", 0)) == 900, "quota_cooldown_seconds should be 900"
         agents = cfg.get("agents", {})
-        assert len(agents) == 14, f"Expected 14 agents, got {len(agents)}"
+        assert len(agents) == 15, f"Expected 15 agents, got {len(agents)}"
         assert "continue" not in agents and "cn" not in agents, "Continue CLI (cn) must remain removed"
 
         tiers = {0: [], 1: [], 2: []}
@@ -93,17 +93,19 @@ def main() -> int:
             for fb in acfg.get("fallback_agents", []):
                 assert fb in agents, f"Unknown fallback '{fb}' in agent '{aid}'"
         assert len(tiers[0]) == 3, f"Expected 3 Tier-0 agents, got {tiers[0]}"
-        assert len(tiers[1]) == 6, f"Expected 6 Tier-1 agents, got {tiers[1]}"
+        assert len(tiers[1]) == 7, f"Expected 7 Tier-1 agents, got {tiers[1]}"
         assert len(tiers[2]) == 5, f"Expected 5 Tier-2 agents, got {tiers[2]}"
 
         assert "Nemotron 3 Ultra 550B" in agents["qwen"]["model_label"], "qwen model_label mismatch"
         assert "Muse Ember" in agents["cline"]["model_label"], "cline model_label mismatch"
         assert "Kimi 3.1 Pro" in agents["kimi"]["model_label"], "kimi model_label mismatch"
+        assert "laguna-xs-2.1" in agents["hermes"]["model_label"], "hermes model_label mismatch"
+        assert "~/.config/nvidia/agent.env" in agents["hermes"].get("env_files", []), "hermes env_files mismatch"
         assert "frontend" in agents["agy"].get("enforce_ui_forge_for_kinds", []), "agy must enforce ui-forge for frontend"
         assert "3d_web" in agents["kimi"].get("enforce_ui_forge_for_kinds", []), "kimi must enforce ui-forge for 3d_web"
         assert "3d_web" in agents["kimi"].get("enforce_threejs_for_kinds", []), "kimi must enforce threejs-* for 3d_web"
 
-    v.check("config/agents.default.json v3.0 schema & 14-agent invariants", test_config_schema)
+    v.check("config/agents.default.json v3.0 schema & 15-agent invariants", test_config_schema)
 
     # 3. Doctor JSON check
     def test_doctor() -> None:
@@ -112,7 +114,7 @@ def main() -> int:
         data = json.loads(proc.stdout)
         assert data["version"] == "3.0.0", f"doctor version mismatch: {data['version']}"
         tc = data["tier_counts"]
-        assert tc["0"]["total"] == 3 and tc["1"]["total"] == 6 and tc["2"]["total"] == 5, f"unexpected tier counts: {tc}"
+        assert tc["0"]["total"] == 3 and tc["1"]["total"] == 7 and tc["2"]["total"] == 5, f"unexpected tier counts: {tc}"
         ready_total = tc["0"]["ready"] + tc["1"]["ready"] + tc["2"]["ready"]
         assert ready_total >= 1, "Expected at least 1 ready CLI on host"
         assert data["ui_forge_found"] is True, "Expected ui-forge skill to be discovered"

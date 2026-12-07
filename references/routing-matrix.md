@@ -6,7 +6,7 @@ For full Collective Memory schemas, quota cooldown TTL mechanics, and token-savi
 
 ---
 
-## 1. The 3-Tier Hierarchy (14 Agents)
+## 1. The 3-Tier Hierarchy (15 Agents)
 
 ### Tier 0 — Flagship Frontier Brains
 Reserve strictly for irreversible architectural choices, 2D frontend craft (`ui-forge`), and final cross-model security audits:
@@ -25,6 +25,7 @@ Use via `--agent tier1`, `"tier": 1`, or kinds `research`, `deep_think`, `planni
 | `gemini` | `gemini` (`@google/gemini-cli`) | Gemini API free tier / Code Assist | `research`, `deep_think`, `planning`, `rfc`, `explore`, `analysis`, `spec` |
 | `qwen` | `qwen` (`@qwen-code/qwen-code`) | **NVIDIA Nemotron 3 Ultra 550B** | `research`, `deep_think`, `analysis`, `explore` |
 | `kimi` | `kimi` (Kimi Code CLI v2.9) | **Kimi 3.1 Pro** (`+ ui-forge + threejs-*`) | `3d_web`, `webgl`, `shaders`, `threejs`, `procedural_3d`, `creative_ui` |
+| `hermes` | `hermes` (Hermes Agent) | **NVIDIA `poolside/laguna-xs-2.1`** | `research`, `deep_think`, `planning`, `analysis`, `spec`, `explore`, `implement`, `feature`, `refactor_simple` |
 | `copilot` | `copilot` (`@github/copilot`) | GitHub Copilot Free (OAuth) | `research`, `planning`, `design_review`, `strategy`, `spec` |
 | `kiro` | `kiro-cli` (AWS Kiro) | 50 free credits/mo (Sonnet / open-weight) | `deep_think`, `spec`, `rfc`, `strategy`, `research` |
 | `vibe` | `vibe` (Mistral Vibe) | Mistral free tier / BYOK | `research`, `analysis`, `explore`, `brainstorm` |

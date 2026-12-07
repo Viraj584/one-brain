@@ -102,10 +102,14 @@ QUOTA_OR_AUTH_PATTERNS = [
     re.compile(r"insufficient_quota", re.I),
     re.compile(r"\btoo\s+many\s+requests\b", re.I),
     re.compile(r"(?:status|http|error|code)\D{0,8}429\b", re.I),
-    re.compile(r"credits?\s+(?:exhausted|depleted|limit)", re.I),
+    re.compile(r"credits?\s*(?:exhausted|depleted|limit)", re.I),
     re.compile(r"not\s+(?:logged\s+in|authenticated)", re.I),
     re.compile(r"authentication\s+(?:required|failed)", re.I),
-    re.compile(r"(?:missing|invalid|no)\s+(?:api[\s_-]?key|token|credentials)", re.I),
+    re.compile(r"(?:missing|invalid|no)\s+(?:api[\s_-]?key|token|credentials?)", re.I),
+    re.compile(r"need\s+to\s+sign\s+in", re.I),
+    re.compile(r"has\s+no\s+credential\s+configured", re.I),
+    re.compile(r"no\s+usable\s+credentials", re.I),
+    re.compile(r"api\s+error:\s*404\b", re.I),
     re.compile(r"\bunauthorized\b", re.I),
 ]
 
@@ -1518,6 +1522,26 @@ def execute_single_task(
             return base_record
 
         env = os.environ.copy()
+        for raw_env_file in agent_cfg.get("env_files") or []:
+            env_path = Path(str(raw_env_file)).expanduser()
+            if not env_path.is_file():
+                continue
+            try:
+                for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+                    line = raw_line.strip()
+                    if not line or line.startswith("#") or "=" not in line:
+                        continue
+                    if line.startswith("export "):
+                        line = line[len("export "):].strip()
+                    k, v = line.split("=", 1)
+                    k = k.strip()
+                    v = v.strip()
+                    if len(v) >= 2 and v[0] == v[-1] and v[0] in {"'", '"'}:
+                        v = v[1:-1]
+                    if k and v and "YOUR_API_KEY" not in v and not env.get(k):
+                        env[k] = v
+            except OSError:
+                continue
         env.update(extra_env)
         env["ONE_BRAIN_DEPTH"] = str(current_depth + 1)
         env["ONE_BRAIN_WORKER"] = effective_agent

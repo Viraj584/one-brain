@@ -5,7 +5,7 @@
 ### Tier 0 — Flagship Frontier Brains
 | Agent | Binary | Read-Only Mode | Write Mode | Auth Setup |
 | :--- | :--- | :--- | :--- | :--- |
-| `codex` | `codex` | `codex exec -s read-only --skip-git-repo-check --ephemeral --json -o <last.txt> <prompt>` | `codex exec -s workspace-write --approve-for-me --skip-git-repo-check --ephemeral --json -o <last.txt> <prompt>` | `codex login` |
+| `codex` | `codex` | `codex exec -s read-only --skip-git-repo-check --ephemeral --json -o <last.txt> <prompt>` | `codex exec --approve-for-me --skip-git-repo-check --ephemeral --json -o <last.txt> <prompt>` | `codex login` |
 | `cursor` | `grok` *(fallbacks: `cursor-agent`, `agent`)* | `grok -p --mode=plan --trust --approve-mcps --output-format json <prompt>` | `grok -p --trust --force --approve-mcps --output-format json <prompt>` | `grok login` |
 | `agy` | `agy` | `agy --mode plan --effort high --output-format json -p <prompt>` | `agy --mode auto --effort high --output-format json -p <prompt>` | `agy auth login` |
 
@@ -14,7 +14,8 @@
 | :--- | :--- | :--- | :--- | :--- |
 | `gemini` | `gemini` | `gemini --approval-mode plan --skip-trust --output-format json -p <prompt>` | `gemini --approval-mode yolo --skip-trust --output-format json -p <prompt>` | `export GEMINI_API_KEY=...` or `gemini` |
 | `qwen` | `qwen` | `qwen --approval-mode plan --output-format json <prompt>` | `qwen --approval-mode yolo --output-format json <prompt>` | Configured on **Nemotron 3 Ultra 550B** |
-| `kimi` | `kimi` | `kimi --plan --output-format stream-json -p <prompt>` | `kimi --auto --output-format stream-json -p <prompt>` | `kimi login` or `MOONSHOT_API_KEY` |
+| `kimi` | `kimi` | `kimi --output-format stream-json -p <prompt>` | `kimi --output-format stream-json -p <prompt>` | `kimi login` or NVIDIA NIM in `~/.kimi-code/config.toml` |
+| `hermes` | `hermes` | `hermes chat -Q --no-restore-cwd --format text -q <prompt>` | `hermes chat -Q --no-restore-cwd --yolo --format text -q <prompt>` | `NVIDIA_API_KEY` in `~/.config/nvidia/agent.env` (`chmod 600`) + `~/.hermes/config.yaml` |
 | `copilot` | `copilot` | `copilot --plan --silent --output-format json -p <prompt>` | `copilot --allow-all-tools --silent --output-format json -p <prompt>` | `copilot login` |
 | `kiro` | `kiro-cli` | `kiro-cli chat --no-interactive --trust-tools=fs_read --effort high <prompt>` | `kiro-cli chat --no-interactive --trust-all-tools --effort high <prompt>` | `kiro-cli login` |
 | `vibe` | `vibe` | `vibe --trust --thinking high --output json --prompt-file <prompt_file>` | `vibe --trust --auto-approve --output json --prompt-file <prompt_file>` | `vibe --setup` / `MISTRAL_API_KEY` |
