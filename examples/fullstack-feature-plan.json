@@ -1,0 +1,68 @@
+{
+  "goal": "Build a real-time deployment status dashboard using 3-tier token-conserving delegation (Tier-1 research -> Tier-0 architecture/UI-Forge + parallel Tier-2 distributed workers -> cross-model audit)",
+  "tasks": [
+    {
+      "id": "research-patterns",
+      "agent": "tier1",
+      "kind": "research",
+      "mode": "read",
+      "file_scope": ["src/", "docs/"],
+      "prompt": "Explore the existing repository structure, auth middleware, SSE conventions, and test framework. Produce a concise technical research brief identifying conventions and edge cases to preserve."
+    },
+    {
+      "id": "arch-contract",
+      "agent": "codex",
+      "kind": "architecture",
+      "mode": "write",
+      "depends_on": ["research-patterns"],
+      "file_scope": ["docs/architecture.md", "src/shared/types.ts"],
+      "prompt": "Using the research brief, design the architecture and shared TypeScript types for a real-time deployment status dashboard (deployments, pipeline stages, health metrics, SSE event schema). Write docs/architecture.md and src/shared/types.ts with crisp file-scope boundaries so Tier-2 workers can build backend, tests, and docs in parallel."
+    },
+    {
+      "id": "frontend-dashboard",
+      "agent": "agy",
+      "kind": "frontend",
+      "mode": "write",
+      "ui_forge": true,
+      "depends_on": ["arch-contract"],
+      "file_scope": ["src/frontend/"],
+      "prompt": "Using src/shared/types.ts and docs/architecture.md, design and build the deployment status dashboard UI under src/frontend/. Follow the ui-forge skill strictly: produce design-contract.md, avoid generic AI-slop aesthetics, build interactive filtering/status drawers/live metric cards, and verify typecheck + production build pass."
+    },
+    {
+      "id": "backend-api-worker",
+      "agent": "tier2",
+      "kind": "crud",
+      "mode": "write",
+      "depends_on": ["arch-contract"],
+      "file_scope": ["src/server/"],
+      "prompt": "Implement the REST + SSE API endpoints defined in docs/architecture.md and src/shared/types.ts under src/server/. Include input validation, structured error responses, and graceful stream cleanup."
+    },
+    {
+      "id": "api-tests-worker",
+      "agent": "tier2",
+      "kind": "tests",
+      "mode": "write",
+      "depends_on": ["arch-contract"],
+      "file_scope": ["tests/"],
+      "prompt": "Write comprehensive unit and integration tests under tests/ covering the schemas, endpoints, SSE streaming behavior, malformed payloads, and edge cases defined in docs/architecture.md."
+    },
+    {
+      "id": "api-docs-worker",
+      "agent": "tier2",
+      "kind": "docs",
+      "mode": "write",
+      "depends_on": ["arch-contract"],
+      "file_scope": ["docs/api.md"],
+      "prompt": "Document all REST + SSE endpoints, request/response schemas, error codes, and curl examples in docs/api.md matching src/shared/types.ts and docs/architecture.md."
+    },
+    {
+      "id": "cross-model-audit",
+      "agent": "cursor",
+      "kind": "audit",
+      "mode": "read",
+      "depends_on": ["frontend-dashboard", "backend-api-worker", "api-tests-worker", "api-docs-worker"],
+      "file_scope": ["src/", "tests/", "docs/"],
+      "prompt": "Perform a full-repo review and security/correctness audit across src/shared/, src/server/, src/frontend/, tests/, and docs/. Check for contract mismatches, SSE memory leaks, auth/injection issues, unhandled errors, and race conditions. Output prioritized findings with file:line references."
+    }
+  ]
+}
